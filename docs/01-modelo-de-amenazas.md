@@ -42,38 +42,6 @@
 
 Fronteras de confianza: **TB1** entre Internet y la aplicación (HTTPS), **TB2** entre la aplicación y la base de datos, **TB3** entre el repositorio/CI y el entorno de producción.
 
-```mermaid
-flowchart LR
-    subgraph Internet["Zona no confiable"]
-        U1[Operador]
-        U2[Ingeniero de red]
-        U3[Administrador]
-    end
-
-    subgraph Render["Zona de la aplicación (Render, HTTPS)"]
-        APP((Aplicación Flask<br/>auth, roles, lógica))
-        LOG[(Bitácora / logs)]
-    end
-
-    subgraph Datos["Zona de datos"]
-        DB[(Base de datos)]
-    end
-
-    subgraph CI["Zona de entrega"]
-        REPO[Repositorio GitHub]
-        PIPE[Pipeline CI/CD]
-    end
-
-    U1 -- "1. login / órdenes (TB1)" --> APP
-    U2 -- "2. activos / órdenes (TB1)" --> APP
-    U3 -- "3. usuarios / roles (TB1)" --> APP
-    APP -- "4. consultas parametrizadas (TB2)" --> DB
-    APP -- "5. eventos de seguridad" --> LOG
-    REPO -- "6. commit / PR" --> PIPE
-    PIPE -- "7. imagen aprobada (TB3)" --> APP
-```
-
-> **Para la entrega:** exporta este diagrama como imagen (PNG) a `docs/evidencias/dfd.png` y enlázala aquí con `![DFD](evidencias/dfd.png)`. Puedes renderizarlo en mermaid.live.
 
 ## 4. Matriz STRIDE
 
