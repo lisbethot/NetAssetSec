@@ -1,4 +1,4 @@
-[02-analisis-de-vulnerabilidades (1).md](https://github.com/user-attachments/files/36624294/02-analisis-de-vulnerabilidades.1.md)
+
 # Check 2 — Análisis de vulnerabilidades: NetAssetSec
 
 Este análisis se hace en la etapa de diseño, antes y durante la construcción. Por eso los hallazgos son **riesgos anticipados**: describen cómo se podría atacar NetAssetSec si el control correspondiente faltara o estuviera mal implementado. Los puntajes CVSS se calcularon con la especificación CVSS v3.1 y se pueden verificar en la calculadora de FIRST (first.org/cvss/calculator/3.1). Las amenazas T1 a T18 son las del documento `01-modelo-de-amenazas.md`.
