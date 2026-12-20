@@ -38,6 +38,7 @@
 | A10 | Repositorio y pipeline CI/CD | Componente | Alta | Un cambio malicioso llega directo a producción. |
 
 ## 3. Diagrama de flujo de datos (DFD)
+![DFD](dfd.png)
 
 Fronteras de confianza: **TB1** entre Internet y la aplicación (HTTPS), **TB2** entre la aplicación y la base de datos, **TB3** entre el repositorio/CI y el entorno de producción.
 
