@@ -68,6 +68,4 @@ Fronteras de confianza: **TB1** entre Internet y la aplicación (HTTPS), **TB2**
 
 **Cobertura:** 18 amenazas (mínimo pedido: 12), con al menos dos por cada una de las seis categorías de STRIDE: Spoofing 3, Tampering 4, Repudiation 2, Information Disclosure 4, Denial of Service 2, Elevation of Privilege 3.
 
-## 5. Siguiente paso
 
-Las mitigaciones de esta matriz son la lista de tareas del Check 3 (Desarrollo seguro).
