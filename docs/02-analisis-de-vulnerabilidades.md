@@ -1,7 +1,7 @@
 
 # Check 2 — Análisis de vulnerabilidades: NetAssetSec
 
-Este análisis se hace en la etapa de diseño, antes y durante la construcción. Por eso los hallazgos son **riesgos anticipados**: describen cómo se podría atacar NetAssetSec si el control correspondiente faltara o estuviera mal implementado. Los puntajes CVSS se calcularon con la especificación CVSS v3.1 y se pueden verificar en la calculadora de FIRST (first.org/cvss/calculator/3.1). Las amenazas T1 a T18 son las del documento `01-modelo-de-amenazas.md`.
+Este análisis lo hicimos mientras diseñábamos la aplicación, antes de tener el código terminado. Por eso lo que aparece aquí son riesgos posibles y no fallas que ya hayamos encontrado: cada hallazgo explica cómo se podría atacar NetAssetSec si un control faltara o estuviera mal puesto. Los puntajes los calculamos con CVSS v3.1 y se pueden comprobar en la calculadora de FIRST. Las amenazas T1 a T18 que mencionamos vienen de nuestro modelo de amenazas (01-modelo-de-amenazas.md).
 
 ## 1. Revisión contra el OWASP Top 10:2025
 
