@@ -40,10 +40,16 @@ def create_app():
 
     db.init_app(app)
     login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+    login_manager.login_message = "Inicia sesión para continuar."
     csrf.init_app(app)
     limiter.init_app(app)
 
     from . import models  # noqa: F401
+    from . import auth, routes
+
+    app.register_blueprint(auth.bp)
+    app.register_blueprint(routes.bp)
 
     with app.app_context():
         db.create_all()
