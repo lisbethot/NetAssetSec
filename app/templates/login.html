@@ -1,6 +1,8 @@
 {% extends "base.html" %}
+{% block clase_main %}estrecho{% endblock %}
 {% block contenido %}
 <h2>Iniciar sesión</h2>
+<p class="sub">Gestión de activos de red</p>
 <form method="post" novalidate>
   {{ form.hidden_tag() }}
   {{ form.username.label }}

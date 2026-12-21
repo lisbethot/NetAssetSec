@@ -9,7 +9,7 @@
   {{ form.asset_id.label }}
   {{ form.asset_id() }}
   {{ form.description.label }}
-  {{ form.description(rows=5, style="width:100%") }}
+  {{ form.description(rows=5) }}
   {% for e in form.description.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
   {{ form.submit() }}
 </form>

@@ -5,12 +5,12 @@
   <p><a href="{{ url_for('main.orden_nueva') }}">Crear orden nueva</a></p>
 {% endif %}
 {% if ordenes %}
-<table style="width:100%; border-collapse:collapse">
-  <tr style="text-align:left">
+<table>
+  <tr>
     <th>N.º</th><th>Título</th><th>Activo</th><th>Estado</th>
   </tr>
   {% for o in ordenes %}
-  <tr style="border-top:1px solid #ccc">
+  <tr>
     <td>{{ o.id }}</td>
     <td><a href="{{ url_for('main.orden_detalle', orden_id=o.id) }}">{{ o.title }}</a></td>
     <td>{{ activos.get(o.asset_id, '-') }}</td>

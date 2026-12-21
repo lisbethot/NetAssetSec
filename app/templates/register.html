@@ -1,6 +1,8 @@
 {% extends "base.html" %}
+{% block clase_main %}estrecho{% endblock %}
 {% block contenido %}
 <h2>Crear cuenta</h2>
+<p class="sub">La contraseña debe tener al menos 12 caracteres</p>
 <form method="post" novalidate>
   {{ form.hidden_tag() }}
   {{ form.username.label }}
@@ -14,6 +16,5 @@
   {% for e in form.confirm.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
   {{ form.submit() }}
 </form>
-<p>La contraseña debe tener al menos 12 caracteres.</p>
 <p><a href="{{ url_for('auth.login') }}">Volver al inicio de sesión</a></p>
 {% endblock %}
