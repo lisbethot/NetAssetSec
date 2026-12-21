@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Crear cuenta</h2>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ form.username.label }}
+  {{ form.username(autocomplete="username") }}
+  {% for e in form.username.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
+  {{ form.password.label }}
+  {{ form.password(autocomplete="new-password") }}
+  {% for e in form.password.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
+  {{ form.confirm.label }}
+  {{ form.confirm(autocomplete="new-password") }}
+  {% for e in form.confirm.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
+  {{ form.submit() }}
+</form>
+<p>La contraseña debe tener al menos 12 caracteres.</p>
+<p><a href="{{ url_for('auth.login') }}">Volver al inicio de sesión</a></p>
+{% endblock %}

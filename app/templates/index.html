@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Bienvenida, {{ current_user.username }}</h2>
+<p>Tu rol es <strong>{{ current_user.role }}</strong>.</p>
+<p>Próximamente: activos de red y órdenes de mantenimiento.</p>
+{% endblock %}
