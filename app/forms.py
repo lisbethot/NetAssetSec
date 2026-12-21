@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, SubmitField
+from wtforms import PasswordField, SelectField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, EqualTo, Length, Regexp
 
 
@@ -24,3 +24,10 @@ class RegisterForm(FlaskForm):
         validators=[DataRequired(), EqualTo("password", message="Las contraseñas no coinciden.")],
     )
     submit = SubmitField("Crear cuenta")
+
+
+class OrdenForm(FlaskForm):
+    title = StringField("Título", validators=[DataRequired(), Length(max=120)])
+    description = TextAreaField("Descripción", validators=[DataRequired(), Length(max=2000)])
+    asset_id = SelectField("Activo", coerce=int)
+    submit = SubmitField("Crear orden")

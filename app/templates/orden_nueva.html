@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Nueva orden de mantenimiento</h2>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ form.title.label }}
+  {{ form.title() }}
+  {% for e in form.title.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
+  {{ form.asset_id.label }}
+  {{ form.asset_id() }}
+  {{ form.description.label }}
+  {{ form.description(rows=5, style="width:100%") }}
+  {% for e in form.description.errors %}<div class="campo-error">{{ e }}</div>{% endfor %}
+  {{ form.submit() }}
+</form>
+<p><a href="{{ url_for('main.ordenes') }}">Cancelar</a></p>
+{% endblock %}

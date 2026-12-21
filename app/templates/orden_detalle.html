@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Orden n.º {{ orden.id }}</h2>
+<p><strong>Título:</strong> {{ orden.title }}</p>
+<p><strong>Activo:</strong> {{ activo.name if activo else '-' }}</p>
+<p><strong>Estado:</strong> {{ orden.status }}</p>
+<p><strong>Creada por:</strong> {{ creador.username }}</p>
+<p><strong>Descripción:</strong></p>
+<p>{{ orden.description }}</p>
+<p><a href="{{ url_for('main.ordenes') }}">Volver a las órdenes</a></p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Órdenes de mantenimiento</h2>
+{% if current_user.role in ('operador', 'administrador') %}
+  <p><a href="{{ url_for('main.orden_nueva') }}">Crear orden nueva</a></p>
+{% endif %}
+{% if ordenes %}
+<table style="width:100%; border-collapse:collapse">
+  <tr style="text-align:left">
+    <th>N.º</th><th>Título</th><th>Activo</th><th>Estado</th>
+  </tr>
+  {% for o in ordenes %}
+  <tr style="border-top:1px solid #ccc">
+    <td>{{ o.id }}</td>
+    <td><a href="{{ url_for('main.orden_detalle', orden_id=o.id) }}">{{ o.title }}</a></td>
+    <td>{{ activos.get(o.asset_id, '-') }}</td>
+    <td>{{ o.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No hay órdenes para mostrar.</p>
+{% endif %}
+<p><a href="{{ url_for('main.index') }}">Volver</a></p>
+{% endblock %}
