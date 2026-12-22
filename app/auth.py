@@ -1,4 +1,3 @@
-from urllib.parse import urlparse
 
 from argon2.exceptions import VerificationError
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
@@ -30,11 +29,13 @@ def contrasena_valida(user, password):
     return user.check_password(password)
 
 
-def destino_seguro(destino):
-    if not destino or "\\" in destino:
-        return False
-    partes = urlparse(destino)
-    return partes.scheme == "" and partes.netloc == "" and destino.startswith("/") and not destino.startswith("//")
+# Páginas a las que se puede volver después de iniciar sesión.
+# El valor de ?next= solo se usa para buscar aquí, nunca se pasa a redirect().
+DESTINOS_PERMITIDOS = {
+    "/": "main.index",
+    "/ordenes": "main.ordenes",
+    "/ordenes/nueva": "main.orden_nueva",
+}
 
 
 @bp.route("/login", methods=["GET", "POST"])
@@ -51,8 +52,8 @@ def login():
             login_user(user)
             session.permanent = True
             registrar("login_ok", user_id=user.id)
-            destino = request.args.get("next")
-            return redirect(destino if destino_seguro(destino) else url_for("main.index"))
+            destino = DESTINOS_PERMITIDOS.get(request.args.get("next"), "main.index")
+            return redirect(url_for(destino))
 
         registrar("login_fallido", detail=form.username.data[:40])
         flash("Usuario o contraseña incorrectos.", "error")
