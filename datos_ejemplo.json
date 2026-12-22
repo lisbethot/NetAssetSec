@@ -1,0 +1,7 @@
+[
+  {"nombre": "SW-CORE-01", "tipo": "switch", "ip": "10.10.0.2", "lugar": "Sala de servidores"},
+  {"nombre": "RT-BORDE-01", "tipo": "router", "ip": "10.10.0.1", "lugar": "Sala de servidores"},
+  {"nombre": "FW-PERIM-01", "tipo": "firewall", "ip": "10.10.0.254", "lugar": "Sala de servidores"},
+  {"nombre": "AP-PISO2-01", "tipo": "access point", "ip": "10.10.2.10", "lugar": "Piso 2"},
+  {"nombre": "SW-ACC-03", "tipo": "switch", "ip": "10.10.3.2", "lugar": "Piso 3"}
+]
