@@ -98,3 +98,30 @@ jobs:
         run: |
           docker tag "$IMAGE" "${IMAGE%:*}:produccion"
           docker push "${IMAGE%:*}:produccion"
+
+      # Check 6 - Despliegue seguro en Render
+      - name: Obtener digest de la imagen aprobada
+        run: |
+          IMAGE_REF=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE")
+          test -n "$IMAGE_REF"
+          echo "IMAGE_REF=$IMAGE_REF" >> "$GITHUB_ENV"
+          echo "Imagen aprobada: $IMAGE_REF"
+
+      - name: Desplegar imagen aprobada en Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Falta configurar el secreto de Render"
+            exit 1
+          fi
+
+          RESPONSE=$(curl --fail --silent --show-error \
+            --max-time 60 \
+            --get \
+            --data-urlencode "imgURL=$IMAGE_REF" \
+            "$RENDER_DEPLOY_HOOK_URL")
+
+          DEPLOY_ID=$(echo "$RESPONSE" | jq -er '.deploy.id')
+          echo "Despliegue solicitado: $DEPLOY_ID"
+          echo "Imagen desplegada solicitada: $IMAGE_REF"
