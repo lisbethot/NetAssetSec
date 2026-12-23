@@ -102,8 +102,14 @@ jobs:
       # Check 6 - Despliegue seguro en Render
       - name: Obtener digest de la imagen aprobada
         run: |
-          IMAGE_REF=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE")
-          test -n "$IMAGE_REF"
+          REPO="${IMAGE%:*}"
+          IMAGE_REF=$(docker inspect --format='{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE" | grep -F "${REPO}@sha256:" | head -n 1)
+
+          if [ -z "$IMAGE_REF" ]; then
+            echo "::error::No se encontro el digest de la imagen publicada en GHCR"
+            exit 1
+          fi
+
           echo "IMAGE_REF=$IMAGE_REF" >> "$GITHUB_ENV"
           echo "Imagen aprobada: $IMAGE_REF"
 
