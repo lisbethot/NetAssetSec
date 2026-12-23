@@ -42,5 +42,5 @@ jobs:
       - name: Trivy sobre la imagen en producción
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:produccion"
-          docker run --rm aquasec/trivy:0.57.1 image --exit-code 1 \
+          docker run --rm aquasec/trivy:0.77.0 image --exit-code 1 \
             --severity CRITICAL,HIGH --ignore-unfixed "$IMAGE"
