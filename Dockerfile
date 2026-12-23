@@ -15,8 +15,8 @@ WORKDIR /app
 
 COPY requirements.txt .
 # pip solo hace falta para instalar; se quita de la imagen final
-RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt && pip uninstall -y pip
-
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt \
+    && pip uninstall -y setuptools pip
 COPY app/ app/
 COPY run.py seed.py datos_ejemplo.json ./
 
