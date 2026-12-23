@@ -1,6 +1,6 @@
 
 from argon2.exceptions import VerificationError
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
@@ -14,9 +14,21 @@ bp = Blueprint("auth", __name__)
 HASH_FALSO = ph.hash("contrasena-que-nadie-usa")
 
 
+
 def registrar(action, detail=None, user_id=None):
-    db.session.add(AuditLog(user_id=user_id, action=action, detail=detail, ip=request.remote_addr))
+    db.session.add(AuditLog(
+        user_id=user_id,
+        action=action,
+        detail=detail,
+        ip=request.remote_addr
+    ))
     db.session.commit()
+
+    current_app.logger.warning(
+        "Evento de auditoria: accion=%s usuario_id=%s",
+        action,
+        user_id
+    )
 
 
 def contrasena_valida(user, password):

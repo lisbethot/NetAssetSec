@@ -51,6 +51,19 @@ def create_app():
     app.register_blueprint(auth.bp)
     app.register_blueprint(routes.bp)
 
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    @app.after_request
+    def cabeceras_seguras(resp):
+        resp.headers["Content-Security-Policy"] = "default-src 'self'"
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Strict-Transport-Security"] = "max-age=31536000"
+        return resp
+
     with app.app_context():
         db.create_all()
 
